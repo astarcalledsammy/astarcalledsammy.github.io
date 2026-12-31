@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2027 Goal Map & Personal Reset | Sammy Star</title>
+  <meta name="description" content="A four-part 2027 goal map for careers, finances, health, friendships, personal development and faith.">
+  <meta property="og:title" content="2027 Goal Map & Personal Reset">
+  <meta property="og:description" content="Plan your next 12 months with Sammy Star.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://astarcalledsammy.github.io/">
+  <style>
+    :root {
+      --green: #173f3b;
+      --green-light: #2c5a54;
+      --gold: #edaa3c;
+      --cream: #f4f0e6;
+      --ink: #1d2927;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #dfe7e3;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 10px 18px;
+      color: white;
+      background: var(--ink);
+    }
+
+    .toolbar strong { font-family: Arial, sans-serif; font-size: 13px; }
+    .toolbar a, .toolbar button {
+      border: 0;
+      border-radius: 4px;
+      padding: 9px 12px;
+      color: var(--ink);
+      background: var(--gold);
+      font: 700 12px Arial, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    main { width: min(1100px, calc(100% - 24px)); margin: 12px auto 40px; }
+    .page {
+      min-height: 690px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      background: var(--cream);
+      box-shadow: 0 8px 28px rgba(21, 45, 40, .16);
+    }
+
+    .eyebrow {
+      font: 700 11px/1.2 Arial, sans-serif;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.08fr .92fr;
+      min-height: 690px;
+      color: white;
+      background: var(--green);
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 54px 58px;
+    }
+    .hero h1 {
+      margin: 22px 0 30px;
+      font-size: clamp(64px, 8vw, 104px);
+      line-height: .82;
+      letter-spacing: -.06em;
+    }
+    .hero h1 em { display: block; color: var(--gold); font-style: italic; }
+    .hero-copy h2 { max-width: 590px; margin: 0 0 20px; font-size: clamp(22px, 3vw, 35px); line-height: 1.15; }
+    .hero-copy p { max-width: 590px; margin: 6px 0; font-size: 20px; line-height: 1.35; }
+    .follow {
+      align-self: flex-start;
+      margin: 22px 0 26px;
+      padding: 17px 34px;
+      color: var(--ink);
+      background: var(--gold);
+      font: 700 18px Arial, sans-serif;
+      text-decoration: none;
+    }
+    .hero-art {
+      position: relative;
+      min-height: 690px;
+      background:
+        radial-gradient(circle at 52% 30%, rgba(237, 170, 60, .12), transparent 22%),
+        linear-gradient(145deg, #172c29 0%, #0b1211 100%);
+    }
+    .portrait {
+      position: absolute;
+      inset: 12% 8% 0;
+      display: grid;
+      place-items: end center;
+      border-radius: 50% 50% 0 0;
+      background: linear-gradient(145deg, #2e4642, #101816);
+      font: 800 16vw Georgia, serif;
+      color: rgba(255, 255, 255, .06);
+    }
+
+    .investigate, .action { padding: 58px 64px; }
+    .section-heading {
+      margin: 12px 0 48px;
+      font-size: clamp(42px, 6vw, 72px);
+      line-height: 1;
+      letter-spacing: -.04em;
+    }
+    .questions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+    }
+    .question {
+      min-height: 230px;
+      padding: 28px;
+      border: 2px solid var(--ink);
+      border-radius: 3px;
+    }
+    .question span {
+      display: block;
+      color: var(--gold);
+      font-size: 36px;
+      line-height: 1;
+    }
+    .question h2 { margin: 18px 0 8px; font-size: 22px; }
+    textarea {
+      width: 100%;
+      min-height: 112px;
+      resize: vertical;
+      border: 0;
+      border-bottom: 1px solid #a4aaa6;
+      outline: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 18px Georgia, serif;
+    }
+    textarea:focus { border-bottom-color: var(--gold); }
+
+    .map-page { padding: 48px 58px; }
+    .map-page .section-heading { margin-bottom: 30px; text-align: center; }
+    .goal-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+    .goal {
+      min-height: 166px;
+      padding: 18px 20px;
+      border: 2px solid var(--ink);
+    }
+    .goal h2 { margin: 0 0 12px; color: var(--green); font: 800 16px Arial, sans-serif; letter-spacing: .04em; }
+    .goal label { display: block; margin-top: 8px; color: #64706d; font: 700 11px Arial, sans-serif; text-transform: uppercase; }
+    .goal textarea { min-height: 26px; height: 26px; border-bottom: 1px solid #bbc1bd; font-size: 15px; }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr;
+      gap: 18px;
+    }
+    .action-card {
+      min-height: 310px;
+      padding: 24px;
+      border: 2px solid var(--ink);
+    }
+    .action-card h2 { min-height: 48px; margin: 0 0 18px; font-size: 20px; }
+    .action-card ol { margin: 0; padding-left: 30px; }
+    .action-card li { margin: 18px 0; }
+    .action-card textarea { min-height: 210px; }
+    .action-card li textarea { min-height: 42px; }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      margin-top: 34px;
+      font-size: 17px;
+    }
+    .footer strong { color: var(--green); }
+
+    @media (max-width: 760px) {
+      main { width: 100%; margin: 0 auto 20px; }
+      .page { margin-bottom: 8px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { min-height: 520px; padding: 42px 26px; }
+      .hero-art { display: none; }
+      .hero h1 { font-size: 64px; }
+      .investigate, .action, .map-page { padding: 42px 22px; }
+      .questions, .goal-grid, .action-grid { grid-template-columns: 1fr; }
+      .question { min-height: 180px; }
+      .section-heading { margin-bottom: 28px; }
+      .map-page .section-heading { text-align: left; }
+    }
+
+    @media print {
+      .toolbar { display: none; }
+      main { width: 100%; margin: 0; }
+      .page { min-height: 10in; margin: 0; box-shadow: none; break-after: page; }
+      textarea { border: 0; resize: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="toolbar" aria-label="Goal map controls">
+    <strong>2027 GOAL MAP &amp; PERSONAL RESET</strong>
+    <div>
+      <button type="button" onclick="window.print()">Save / Print</button>
+      <a href="https://www.instagram.com/astarcalledsammy/" target="_blank" rel="noopener">Follow @astarcalledsammy</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="page hero" id="welcome">
+      <div class="hero-copy">
+        <div class="eyebrow">2027 Goal Map &amp; Personal Reset</div>
+        <h1>WAIT. YOU’RE <em>HERE?!</em></h1>
+        <h2>Well, well, well... look who finally decided to plan their 2027.</h2>
+        <p>First of all, welcome! Secondly, before we proceed, why haven’t you followed Sammy Star yet?</p>
+        <a class="follow" href="https://www.instagram.com/astarcalledsammy/" target="_blank" rel="noopener">FOLLOW @ASTARCALLEDSAMMY</a>
+        <p><strong>Now, let’s get serious.</strong> You have 12 months ahead of you. Let’s make them count.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="portrait">SS</div></div>
+    </section>
+
+    <section class="page investigate" id="reflect">
+      <div class="eyebrow">01 / Before We Enter 2027</div>
+      <h1 class="section-heading">LET’S INVESTIGATE<br>LAST YEAR.</h1>
+      <div class="questions">
+        <article class="question">
+          <span>01</span>
+          <h2>Which goal did I keep postponing in 2026?</h2>
+          <textarea aria-label="Postponed goal"></textarea>
+        </article>
+        <article class="question">
+          <span>02</span>
+          <h2>What actually stopped me?</h2>
+          <textarea aria-label="What stopped me"></textarea>
+        </article>
+        <article class="question">
+          <span>03</span>
+          <h2>Am I genuinely committed to achieving it this time?</h2>
+          <textarea aria-label="My commitment"></textarea>
+        </article>
+      </div>
+      <p><em>Please, don’t blame January. January has suffered enough.</em></p>
+    </section>
+
+    <section class="page map-page" id="map">
+      <div class="eyebrow">02 / The Big Picture</div>
+      <h1 class="section-heading">MY 2027 GOAL MAP</h1>
+      <div class="goal-grid">
+        <article class="goal">
+          <h2>01 — CAREER &amp; EDUCATION</h2>
+          <label>My goal</label><textarea aria-label="Career and education goal"></textarea>
+          <label>How I’ll measure it</label><textarea aria-label="Career and education measurement"></textarea>
+          <label>My first move</label><textarea aria-label="Career and education first move"></textarea>
+        </article>
+        <article class="goal">
+          <h2>04 — FAMILY &amp; FRIENDSHIPS</h2>
+          <label>My goal</label><textarea aria-label="Family and friendships goal"></textarea>
+          <label>How I’ll measure it</label><textarea aria-label="Family and friendships measurement"></textarea>
+          <label>My first move</label><textarea aria-label="Family and friendships first move"></textarea>
+        </article>
+        <article class="goal">
+          <h2>02 — FINANCES</h2>
+          <label>My goal</label><textarea aria-label="Finances goal"></textarea>
+          <label>How I’ll measure it</label><textarea aria-label="Finances measurement"></textarea>
+          <label>My first move</label><textarea aria-label="Finances first move"></textarea>
+        </article>
+        <article class="goal">
+          <h2>05 — PERSONAL DEVELOPMENT</h2>
+          <label>My goal</label><textarea aria-label="Personal development goal"></textarea>
+          <label>How I’ll measure it</label><textarea aria-label="Personal development measurement"></textarea>
+          <label>My first move</label><textarea aria-label="Personal development first move"></textarea>
+        </article>
+        <article class="goal">
+          <h2>03 — HEALTH &amp; WELL-BEING</h2>
+          <label>My goal</label><textarea aria-label="Health goal"></textarea>
+          <label>How I’ll measure it</label><textarea aria-label="Health measurement"></textarea>
+          <label>My first move</label><textarea aria-label="Health first move"></textarea>
+        </article>
+        <article class="goal">
+          <h2>06 — FAITH &amp; SPIRITUAL GROWTH</h2>
+          <label>My goal</label><textarea aria-label="Faith goal"></textarea>
+          <label>How I’ll measure it</label><textarea aria-label="Faith measurement"></textarea>
+          <label>My first move</label><textarea aria-label="Faith first move"></textarea>
+        </article>
+      </div>
+    </section>
+
+    <section class="page action" id="action">
+      <div class="eyebrow">03 / Action Time</div>
+      <h1 class="section-heading">LET’S PUT THESE AMBITIONS TO WORK!</h1>
+      <div class="action-grid">
+        <article class="action-card">
+          <h2>MY TOP 3 PRIORITIES</h2>
+          <ol>
+            <li><textarea aria-label="Top priority 1"></textarea></li>
+            <li><textarea aria-label="Top priority 2"></textarea></li>
+            <li><textarea aria-label="Top priority 3"></textarea></li>
+          </ol>
+        </article>
+        <article class="action-card">
+          <h2>MY FIRST 30 DAYS</h2>
+          <textarea aria-label="My first 30 days"></textarea>
+        </article>
+        <article class="action-card">
+          <h2>ONE HABIT I MUST STOP</h2>
+          <textarea aria-label="Habit to stop"></textarea>
+        </article>
+      </div>
+      <div class="footer">
+        <p><strong>And that’s a wrap!</strong><br>Save this map somewhere visible. Revisit it every month. Track your progress. Adjust when necessary.</p>
+        <p><strong>FOLLOW @ASTARCALLEDSAMMY</strong><br>Let’s make 2027 count.<br><em>— Sammy Star</em></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
